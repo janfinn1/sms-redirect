@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Opening SMS…</title>
+    <style>
+      body { font-family: -apple-system, Roboto, Arial, sans-serif; padding: 2em; text-align: center; color: #202124; }
+      a.btn { display: inline-block; margin-top: 1em; padding: 1em 1.5em; background: #1a73e8; color: #fff; text-decoration: none; border-radius: 6px; font-size: 1.1em; }
+    </style>
+  </head>
+  <body>
+    <p>Opening your messaging app…</p>
+    <p><a id="link" class="btn" href="#">Tap to open Messages</a></p>
+    <script>
+      (function () {
+        var params = new URLSearchParams(location.search);
+        var raw  = (params.get('phone') || '').replace(/[^\d+,;]/g, '');
+        var body = params.get('body') || '';
+        var nums = raw.split(/[,;]/).filter(Boolean);
+        var isIOS = /iP(hone|ad|od)/.test(navigator.userAgent);
+        var sep  = isIOS ? ',' : ';';
+        var qsep = isIOS ? '&' : '?';
+        var url  = 'sms:' + nums.join(sep) + qsep + 'body=' + encodeURIComponent(body);
+        document.getElementById('link').href = url;
+        location.href = url;
+      })();
+    </script>
+  </body>
+</html>
