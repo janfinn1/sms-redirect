@@ -5,13 +5,63 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Opening SMS…</title>
     <style>
-      body { font-family: -apple-system, Roboto, Arial, sans-serif; padding: 2em; text-align: center; color: #202124; }
-      a.btn { display: inline-block; margin-top: 1em; padding: 1em 1.5em; background: #1a73e8; color: #fff; text-decoration: none; border-radius: 6px; font-size: 1.1em; }
+      body {
+        font-family: -apple-system, Roboto, Arial, sans-serif;
+        margin: 0;
+        padding: 1.5em 1em;
+        color: #202124;
+        background: #f5f5f7;
+        text-align: center;
+      }
+      .status { color: #5f6368; margin: 0 0 0.75em; }
+      a.btn {
+        display: inline-block;
+        padding: 0.9em 1.5em;
+        background: #1a73e8;
+        color: #fff;
+        text-decoration: none;
+        border-radius: 8px;
+        font-size: 1.1em;
+        font-weight: 500;
+        min-width: 240px;
+      }
+      .preview-wrap {
+        margin: 2em auto 0;
+        max-width: 480px;
+        text-align: left;
+      }
+      .preview-label {
+        font-size: 0.8em;
+        color: #5f6368;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        margin: 0 0 0.5em 0.25em;
+      }
+      .bubble {
+        background: #e4e6eb;
+        color: #050505;
+        border-radius: 18px;
+        padding: 0.75em 1em;
+        white-space: pre-wrap;
+        word-wrap: break-word;
+        font-size: 1em;
+        line-height: 1.35;
+      }
+      .recipients {
+        font-size: 0.9em;
+        color: #5f6368;
+        margin: 0.5em 0.25em 0;
+      }
     </style>
   </head>
   <body>
-    <p>Opening your messaging app…</p>
+    <p class="status">Opening your messaging app…</p>
     <p><a id="link" class="btn" href="#">Tap to open Messages</a></p>
+    <div class="preview-wrap">
+      <p class="preview-label">Message preview</p>
+      <div id="bubble" class="bubble"></div>
+      <p id="recipients" class="recipients"></p>
+    </div>
     <script>
       (function () {
         var params = new URLSearchParams(location.search);
@@ -30,6 +80,9 @@
           url = 'sms:' + nums.join(';') + '?body=' + encodeURIComponent(body);
         }
         document.getElementById('link').href = url;
+        document.getElementById('bubble').textContent = body || '(no message)';
+        document.getElementById('recipients').textContent =
+          nums.length ? 'To: ' + nums.join(', ') : '';
         location.href = url;
       })();
     </script>
