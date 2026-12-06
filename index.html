@@ -19,9 +19,16 @@
         var body = params.get('body') || '';
         var nums = raw.split(/[,;]/).filter(Boolean);
         var isIOS = /iP(hone|ad|od)/.test(navigator.userAgent);
-        var sep  = isIOS ? ',' : ';';
-        var qsep = isIOS ? '&' : '?';
-        var url  = 'sms:' + nums.join(sep) + qsep + 'body=' + encodeURIComponent(body);
+        var url;
+        if (isIOS) {
+          if (nums.length > 1) {
+            url = 'sms:/open?addresses=' + nums.join(',') + '&body=' + encodeURIComponent(body);
+          } else {
+            url = 'sms:' + nums.join('') + '&body=' + encodeURIComponent(body);
+          }
+        } else {
+          url = 'sms:' + nums.join(';') + '?body=' + encodeURIComponent(body);
+        }
         document.getElementById('link').href = url;
         location.href = url;
       })();
